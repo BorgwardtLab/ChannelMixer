@@ -1,0 +1,22 @@
+# @package _global_
+# CM-ViT trained from scratch, jointly optimizing the reconstruction and task losses.
+defaults:
+  - /repro/_base/supervised
+  - /repro/_base/dcp_masking
+
+model:
+  tokenizer_kwargs:
+    mlp_ratio: 4
+    tokenizer_depth: 3
+    shared_patch_embed: true
+    channel_embed_mode: learned
+    use_ada_norm: true
+    adaln_init_from_pretrained_ln: false
+    adaln_init_gate_bias: 0.0
+
+training:
+  use_reconstruction_loss: true
+  reconstruction_loss_weight: 0.3
+  supervised_loss_weight: 1.0
+  tokenizer_lr_factor: 1.0
+  patience: 1000000

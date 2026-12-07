@@ -1,0 +1,28 @@
+# Default data configuration
+
+# Data paths (override via CLI or paths config)
+image_path: ???  # Required, use ??? to enforce
+cache_path: null
+
+# Dataset configuration
+dataset_config: null  # Path to JSON for multi-dataset mode
+dataset_paths: null  # Multi-dataset mode without a JSON: {dataset name: data dir}
+dataset_subset: null  # For CHAMMI: list of datasets to use
+
+# DataLoader settings
+batch_size: 128
+num_workers: 12
+train_loader_prefetch_factor: 4
+
+# Data processing
+fraction_for_mean_std: 0.1
+max_channels: null  # Auto-detected if null
+
+# Channel embedding sharing mode for multi-dataset training
+# "shared": Use max_channels embeddings (embeddings shared across datasets by channel index)
+# "separate": Use sum of all dataset channels (each dataset gets unique embedding indices)
+# For CHAMMI: "shared" = 5 embeddings, "separate" = 12 embeddings (3+4+5)
+channel_embed_sharing: "separate"
+
+# Labels
+include_labels: false

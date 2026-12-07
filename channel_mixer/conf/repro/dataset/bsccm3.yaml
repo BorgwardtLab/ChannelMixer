@@ -1,0 +1,12 @@
+# @package _global_
+# BSCCM 3-class task.
+defaults:
+  - /repro/_base/bsccm
+
+training:
+  num_classes: 3
+
+data:
+  include_labels: three_classes
+  supervised_split_file: ${paths.project_dir}/channel_mixer/repro/reference/bsccm/three_classes_stratified_splits_80_5_15.json
+  label_map_file: ${paths.project_dir}/channel_mixer/repro/reference/bsccm/three_classes_cellid_to_label.json

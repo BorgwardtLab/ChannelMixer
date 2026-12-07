@@ -1,0 +1,21 @@
+# Main Hydra configuration file
+# All values can be overridden via CLI: python script.py model.lr=0.001 data.batch_size=64
+
+defaults:
+  - _self_
+  - model: default
+  - data: default
+  - training: default
+  - paths: default
+  - extraction: default
+  - optional experiment: null  # Allows loading experiment-specific overrides
+
+# Hydra configuration
+hydra:
+  run:
+    dir: ${paths.output_path}
+  sweep:
+    dir: ${paths.output_path}/multirun
+    subdir: ${hydra.job.num}
+  job:
+    chdir: false  # Don't change working directory

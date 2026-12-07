@@ -1,0 +1,4 @@
+# @package _global_
+# CM-ViT from scratch on So2Sat: lr 1e-3.
+model:
+  lr: 1e-3

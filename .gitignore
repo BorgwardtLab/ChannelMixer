@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+
+# Tests, linters, notebooks, editors
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+
+# Training outputs and logs
+*.ckpt
+*.pth
+*.pt
+*.pkl
+wandb
+log
+lightning_logs/
+Data/
+Results/
+results/
+assets/logs/*
+assets/tmp/*
+channel_mixer/experiments/assets/
+channel_mixer/notebooks/*.png
+channel_mixer/notebooks/*.pdf
+channel_mixer/notebooks/*.svg
+channel_mixer/notebooks/cache/
+
+# Unpacked checkpoint archive (README: Pretrained models)
+channelmixer_checkpoints/
+channelmixer_*.zip
+
+# Machine-specific paths configs (copy channel_mixer/conf/paths/example.yaml)
+channel_mixer/conf/paths/*
+!channel_mixer/conf/paths/default.yaml
+!channel_mixer/conf/paths/example.yaml

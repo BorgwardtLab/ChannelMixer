@@ -1,0 +1,18 @@
+# CHAMMI dataset configuration
+defaults:
+  - default
+
+# Data path
+image_path: ${paths.base_data_path}/CHAMMI
+
+# Override batch size for CHAMMI (128 per GPU)
+batch_size: 128
+
+# CHAMMI-specific settings
+# Pretraining (01) and DINO (02) build one datamodule per listed dataset. Supervised
+# training (05) always uses the merged CHAMMI set and does not read this key; pass
+# +data.selected_dataset_subset=[HPA] to restrict it.
+dataset_subset:
+  - HPA
+  - Allen
+  - CP

@@ -1,0 +1,20 @@
+# @package _global_
+# So2Sat e3d1 ChannelMixer pretraining at native 32x32 resolution (tokenizer for So2Sat cells).
+defaults:
+  - /repro/_base/pretrain
+  - _self_
+
+model:
+  image_size: 32
+  patch_size: 8
+
+training:
+  augmentation_mode: satellite_minimal
+  local_crops_number: 0
+  global_crops_number: 1
+  devices: 2
+  num_nodes: 1
+
+data:
+  image_path: ${paths.base_data_path}/So2Sat
+  batch_size: 64

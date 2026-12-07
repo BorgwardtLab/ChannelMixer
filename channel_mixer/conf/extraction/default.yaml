@@ -1,0 +1,19 @@
+# Extraction configuration for 03_extract_CLS.py
+
+# Data partition to extract embeddings from
+# Options: "merged" (all data), "train", "val", "test", or combinations like "train-val-test"
+data_partition: merged
+
+# Checkpoint path for loading the model to extract from
+checkpoint_path: ???
+
+# Include labels in output (saves additional *_y.npy files)
+include_labels: false
+
+# Task name for output directory naming (e.g., "HPA", "Allen", "CP")
+# If set, output goes to CLS_{task_name}/ instead of CLS/
+task_name: null
+
+# Dataset name for multi-dataset datamodules
+# Used to select a specific dataset from MultiDatasetDatamodule
+dataset_name: null

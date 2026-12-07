@@ -1,0 +1,11 @@
+# @package _global_
+# Rolled-Out-ViT baseline: per-channel tokens with CPE and DCP masking.
+defaults:
+  - /repro/_base/supervised
+  - /repro/_base/dcp_masking
+
+model:
+  tokenizer_type: rolled_out
+  tokenizer_kwargs:
+    channel_embed_mode: learned
+    shared_patch_embed: true

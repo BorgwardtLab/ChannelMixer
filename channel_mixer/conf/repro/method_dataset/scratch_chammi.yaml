@@ -1,0 +1,4 @@
+# @package _global_
+# CM-ViT from scratch on CHAMMI: full training set.
+data:
+  split_proportions: [1, 0, 0]

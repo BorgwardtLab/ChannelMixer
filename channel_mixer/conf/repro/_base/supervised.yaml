@@ -1,0 +1,33 @@
+# @package _global_
+# Recipe shared by all supervised paper runs (05_train_supervised.py), as they ran.
+# The method groups (../method) build on this; channel_mixer/repro/registry.py lists every paper cell.
+defaults:
+  - override /model: channel_mixer
+  - override /training: supervised
+
+model:
+  local_crops_number: 0
+  lr: 1e-4
+  weight_decay: 0.04
+  weight_decay_end: 0.04
+  warmup_epochs: 5
+  min_lr: 1e-6
+  drop_path_rate: 0.1
+  clip_grad: 3.0
+
+training:
+  epochs: 100
+  augmentation_mode: full
+  use_reconstruction_loss: false
+  devices: 4
+  num_nodes: 1
+  project_name: ChannelMixer-repro
+
+data:
+  batch_size: 32
+
+paths:
+  # Set per run by reproduce/slurm/train.sbatch; without it the run fails at startup
+  # instead of writing into results_path (merging ??? would keep the paths default).
+  repro_run_dir: ???
+  output_path: ${.repro_run_dir}

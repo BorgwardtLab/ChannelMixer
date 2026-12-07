@@ -1,0 +1,20 @@
+# @package _global_
+# So2Sat LCZ42 city split at native 32x32 resolution, patch size 8.
+defaults:
+  - override /data: so2sat
+
+training:
+  num_classes: 17
+  use_proxies: false
+  augmentation_mode: satellite_minimal
+
+model:
+  patch_size: 8
+  image_size: 32
+  # The paper runs sized the ViT position embedding for 224 px
+  # (28x28 grid) and resized it to the 4x4 grid on every forward pass (README: Differences).
+  pos_embed_image_size: 224
+
+data:
+  channel_embed_sharing: shared
+  batch_size: 128

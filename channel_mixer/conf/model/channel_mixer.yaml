@@ -1,0 +1,76 @@
+# Channel Mixer tokenizer configuration
+#
+# These are general defaults. The paper's recipes override them: see conf/experiment/repro
+# and conf/repro (e.g. pretraining uses uniform channel dropout and a depth-1 decoder).
+#
+# MASKING STRATEGIES:
+# Masking is configured via the `masking` key in tokenizer_kwargs using Hydra's
+# _target_ syntax. The masking object is instantiated via hydra.utils.instantiate().
+#
+# Available strategies:
+#   - channel_mixer.models.masking.DCPMasking: Dynamic Channel-Patch masking (ChaMAEViT Algorithm 1)
+#   - channel_mixer.models.masking.ChannelDropoutMasking: Per-patch Bernoulli channel dropout
+#   - channel_mixer.models.masking.PerSampleChannelDropoutMasking: Per-sample channel dropout (entire channel masked)
+#   - null: No masking
+#
+# Example configurations:
+#   # DCP masking (recommended for self-supervised)
+#   masking:
+#     _target_: channel_mixer.models.masking.DCPMasking
+#     patch_ratio: 0.5    # Ratio of patches to mask (default: 0.5)
+#     p_patch: 0.5        # Probability of patch-only mode (default: 0.5)
+#     p_channel: 0.5      # Probability of channel-only mode (default: 0.5)
+#
+#   # Channel dropout (simple Bernoulli per-patch)
+#   masking:
+#     _target_: channel_mixer.models.masking.ChannelDropoutMasking
+#     dropout_prob: 0.3   # Probability of dropping each channel per patch
+#
+#   # Per-sample channel dropout (entire channels dropped per sample)
+#   masking:
+#     _target_: channel_mixer.models.masking.PerSampleChannelDropoutMasking
+#     dropout_prob: 0.3   # Probability of dropping each channel per sample
+#
+# CLI override examples:
+#   # Enable DCP masking
+#   python script.py 'model.tokenizer_kwargs.masking._target_=channel_mixer.models.masking.DCPMasking' model.tokenizer_kwargs.masking.patch_ratio=0.5
+#
+#   # Enable channel dropout
+#   python script.py 'model.tokenizer_kwargs.masking._target_=channel_mixer.models.masking.ChannelDropoutMasking' model.tokenizer_kwargs.masking.dropout_prob=0.3
+#
+#   # Disable masking
+#   python script.py model.tokenizer_kwargs.masking=null
+
+defaults:
+  - default
+
+tokenizer_type: channel_mixer
+use_tokenizer_reconstruction_loss: false
+tokenizer_reconstruction_loss_weight: 0.3
+tokenizer_kwargs:
+  channel_embed_mode: learned
+  channel_embed_scale: 0.02
+  tokenizer_depth: 3
+  mlp_ratio: 4
+  shared_patch_embed: true
+  use_ada_norm: true
+  # Number of channel-mixing tokens (CMTs) per patch. 1 == the original model.
+  # With k > 1 the CMTs attend to the channel tokens but not to each other.
+  num_cmt: 1
+  # How the k CMTs are handed downstream:
+  #   flatten -> all k tokens enter the ViT sequence (supervised training)
+  #   pooled  -> collapsed to one token per patch (required by the AE decoder;
+  #              not implemented for k > 1)
+  cmt_readout: flatten
+  # Masking: DCP is default for supervised training
+  # Set to null to disable, or configure alternative strategies
+  masking:
+    _target_: channel_mixer.models.masking.DCPMasking
+    patch_ratio: 0.5
+    p_patch: 0.5
+    p_channel: 0.5
+  # Decoder settings (for MAE pretraining)
+  decoder_embed_dim: 384  # Must match encoder embed_dim (384 for ViT-Small)
+  decoder_depth: 3
+  decoder_num_heads: 6
+  decoder_mlp_ratio: 4

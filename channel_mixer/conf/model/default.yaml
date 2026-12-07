@@ -1,0 +1,56 @@
+# Default model configuration
+
+# Architecture
+arch: vit_small
+patch_size: 16
+image_size: 224
+# SupervisedViT only: size the position embedding for this image size instead of
+# image_size and resize it to the actual grid on every forward pass. null = image_size.
+# 224 reproduces the paper's So2Sat checkpoints (32 px images, embedding sized for 224 px).
+pos_embed_image_size: null
+
+# DINO-specific
+local_crops_number: 8
+out_dim: 65536
+norm_last_layer: true
+momentum_teacher: 0.996
+use_bn_in_head: false
+warmup_teacher_temp: 0.04
+teacher_temp: 0.07
+student_temp: 0.1
+warmup_teacher_temp_epochs: 5
+freeze_last_layer: 1  # DINO: epochs without updates to the last layer of the heads
+centering: sinkhorn_knopp
+do_ibot: false
+do_koleo: false
+dino_loss_weight: 1.0
+koleo_weight: 0.003
+use_tokenizer_reconstruction_loss: false
+tokenizer_reconstruction_loss_weight: 0.3
+
+# Backbone register tokens (DINOv2 style)
+# Learnable tokens inserted after CLS: [CLS, mem_0..M-1, patches]
+# They participate in attention but are excluded from pooling.
+num_memory_tokens: 0
+
+# Tokenizer
+tokenizer_type: standard
+tokenizer_kwargs: {}
+
+# Channel handling
+channel_padding: 0
+selected_channels: null
+
+# Optimizer
+weight_decay: 0.04
+weight_decay_end: 0.4
+# Maximum gradient norm; null disables clipping. Pretraining and DINO clip each parameter
+# tensor, supervised training clips the global norm.
+clip_grad: 3.0
+lr: 0.0005
+warmup_epochs: 5
+min_lr: 1e-6
+drop_path_rate: 0.1
+
+# Normalization
+intensity_normalization_target: image

@@ -1,0 +1,4 @@
+# @package _global_
+# Rolled-Out-ViT on So2Sat: batch size 32.
+data:
+  batch_size: 32

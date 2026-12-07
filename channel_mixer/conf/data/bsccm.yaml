@@ -1,0 +1,17 @@
+# BSCCM dataset configuration
+defaults:
+  - default
+
+# Data path
+image_path: ${paths.base_data_path}/BSCCM
+
+# Cache path for normalization factors and splits: paths.dataset_cache_paths.bsccm if set
+cache_path: ${oc.select:paths.dataset_cache_paths.bsccm,null}
+
+# BSCCM has 29 channels (6 fluorescence + 23 LED array) and 3- or 10-class cell-type labels
+# Total: ~412,940 images, image size: 128x128
+
+# Augmentation crop sizes: keep crops at native resolution to avoid CPU upsampling.
+# The paper runs used 224 px crops (conf/repro/_base/bsccm.yaml).
+global_crop_size: 128
+local_crop_size: 64

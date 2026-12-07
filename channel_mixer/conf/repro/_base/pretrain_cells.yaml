@@ -1,0 +1,27 @@
+# @package _global_
+# Joint pretraining on the five cell-imaging sources (CHAMMI WTC/HPA/CP, PBMC, BSCCM).
+# Labeled BSCCM cells are held out for downstream evaluation. Needs the full BSCCM dataset
+# (BSCCM_images.zarr), not only the labeled cells.
+defaults:
+  - pretrain
+
+model:
+  bsccm_exclude_labeled: true
+
+training:
+  devices: 4
+  num_nodes: 4
+  local_crops_number: 2
+  p_noise: 0.2
+  p_brightness: 0.4
+  p_blur_global1: 0.5
+  p_blur_global2: 0.05
+  p_blur_local: 0.25
+
+data:
+  batch_size: 8
+  # Datasets and their order in the paper run.
+  dataset_paths:
+    chammi_mix: ${paths.base_data_path}/CHAMMI
+    pbmc: ${paths.base_data_path}/PBMC
+    bsccm: ${paths.dataset_data_paths.bsccm}

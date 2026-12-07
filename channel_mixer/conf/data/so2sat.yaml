@@ -1,0 +1,30 @@
+# So2Sat LCZ42 dataset configuration
+# Remote sensing land use classification from Sentinel-1/2 imagery
+defaults:
+  - default
+
+# Data path - should contain training.h5, validation.h5, testing.h5
+image_path: ${paths.base_data_path}/So2Sat
+
+# Batch size for So2Sat (images are 32x32, so can use larger batches)
+batch_size: 256
+
+# So2Sat has 18 channels (8 Sentinel-1 SAR + 10 Sentinel-2 MSI)
+max_channels: 18
+
+# Channel embedding sharing mode (see default.yaml)
+channel_embed_sharing: "shared"
+
+# Include labels for supervised probing
+include_labels: true
+
+# Image size - So2Sat native resolution is 32x32
+# Can upscale if needed for compatibility with pretrained ViT
+image_size: 32
+
+# So2Sat channel subsets for experiments
+# Full: all 18 channels (0-17)
+# Sentinel-1 only: channels 0-7
+# Sentinel-2 only: channels 8-17
+# RGB only (Sentinel-2 B2, B3, B4): channels 8, 9, 10
+selected_channels: null  # Use all 18 channels by default

@@ -1,0 +1,18 @@
+# @package _global_
+# BSCCM (29 channels). The original 80/5/15 split and label-map files of the paper runs
+# are versioned in channel_mixer/repro/reference/bsccm (see repro/dataset/bsccm{3,10}.yaml).
+# All paper runs trained on 224px crops.
+defaults:
+  - override /data: bsccm
+
+training:
+  use_proxies: false
+
+model:
+  image_size: 224
+
+data:
+  image_path: ${paths.dataset_data_paths.bsccm}
+  cache_path: ${paths.output_path}/cache
+  channel_embed_sharing: shared
+  global_crop_size: 224

@@ -1,0 +1,34 @@
+# Supervised training configuration
+defaults:
+  - default
+
+# Training duration (override default)
+epochs: 250
+
+# Supervised-specific
+num_classes: ???  # Required
+use_proxies: false
+lr_decay_rate: 0.65
+# Learning-rate factor for the weights of a pretrained tokenizer (pretrained_tokenizer_ckpt)
+tokenizer_lr_factor: null
+# Only read when fine-tuning from a full checkpoint (pretrained_checkpoint_path): freezes
+# the tokenizer weights. With a pretrained tokenizer, set freeze_pretrained_tokenizer instead.
+freeze_tokenizer: null
+
+# Reconstruction loss (optional auxiliary loss)
+use_reconstruction_loss: false
+supervised_loss_weight: 1.0
+reconstruction_loss_weight: 0.3
+use_tokenizer_reconstruction_loss: false
+tokenizer_reconstruction_loss_weight: 0.3
+
+# Pretrained weights (optional)
+pretrained_checkpoint_path: null
+pretrained_tokenizer_ckpt: null
+
+# Augmentation mode for supervised
+augmentation_mode: full
+augmentation_type: cell  # cell (microscopy-optimized)
+
+# Bootstrap evaluation
+n_bootstrap: 1000

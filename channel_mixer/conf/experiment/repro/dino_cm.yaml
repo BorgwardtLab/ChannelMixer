@@ -1,0 +1,23 @@
+# @package _global_
+defaults:
+  - /experiment/repro/dino
+  - _self_
+
+model:
+  tokenizer_type: channel_mixer
+  tokenizer_kwargs:
+    tokenizer_depth: 3
+    mlp_ratio: 4
+    shared_patch_embed: true
+    channel_embed_mode: learned
+    use_ada_norm: true
+    adaln_init_from_pretrained_ln: true
+    adaln_init_gate_bias: 1.0
+    num_memory_tokens: 0
+    masking:
+      _target_: channel_mixer.models.masking.ChannelDropoutMasking
+      dropout_prob: 0.01
+
+training:
+  pretrained_tokenizer_ckpt: ${paths.checkpoints_path}/tokenizer_cells_e3d3/model.ckpt
+  pretrained_tokenizer_config: ${paths.checkpoints_path}/tokenizer_cells_e3d3/config.yaml

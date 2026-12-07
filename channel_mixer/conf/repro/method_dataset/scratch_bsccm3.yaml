@@ -1,0 +1,4 @@
+# @package _global_
+# CM-ViT from scratch on BSCCM: lr 5e-4.
+model:
+  lr: 5e-4

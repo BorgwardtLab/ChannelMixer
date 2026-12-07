@@ -1,0 +1,35 @@
+# Default training configuration
+
+# Training duration (no early stopping by default)
+epochs: 100
+patience: 10000000
+
+# Augmentations
+augmentation_mode: full  # simple, full, or satellite_minimal
+augmentation_type: cell  # cell (microscopy-optimized)
+
+# Devices
+devices: 1
+num_nodes: 1
+precision: bf16-mixed
+accelerator: auto
+
+# Checkpointing
+checkpoint_path: null  # Path to resume from, or "auto" for auto-detection
+save_top_k: 1
+save_last: true  # read by 01 only; 02 and 05 always write last.ckpt
+
+# Auxiliary losses
+# Nullable so model-specific defaults can opt in while training.* remains overrideable.
+use_tokenizer_reconstruction_loss: null
+tokenizer_reconstruction_loss_weight: null
+
+# Logging
+project_name: ???
+wandb_entity: null
+wandb_tags: null
+log_every_n_steps: 10
+verbose: true
+
+# Seed
+seed: 42

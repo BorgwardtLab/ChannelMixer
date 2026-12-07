@@ -1,0 +1,11 @@
+# @package _global_
+# Table 4 (with Table 5) and Table 2c: one method on one dataset. Both choices are required:
+#   experiment=repro/main repro/method=<standard|rolledout|cm|frozen|scratch>
+#                         repro/dataset=<chammi|pbmc|so2sat|bsccm3|bsccm10>
+# A ../../repro/method_dataset/<method>_<dataset>.yaml file records where the paper runs of
+# that pair deviated from the method and dataset recipes; most pairs have none.
+defaults:
+  - /repro/method: ???
+  - /repro/dataset: ???
+  - optional /repro/method_dataset: ${repro/method}_${repro/dataset}
+  - _self_

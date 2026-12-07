@@ -1,0 +1,7 @@
+# @package _global_
+# Pretrained tokenizer fine-tuned end-to-end with the backbone.
+defaults:
+  - /repro/_base/cm
+
+training:
+  tokenizer_lr_factor: 1.0

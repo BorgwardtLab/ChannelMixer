@@ -1,0 +1,18 @@
+# Example paths configuration: copy it to <name>.yaml and replace the placeholders.
+
+# Project paths
+project_dir: /path/to/ChannelMixer
+results_path: /path/to/results  # training outputs
+output_path: ${.results_path}
+checkpoints_path: ${.project_dir}/channelmixer_checkpoints  # unpacked checkpoint archive (README: Pretrained models)
+repro_root: /path/to/results_repro  # outputs of reproduce/, kept apart from results_path
+
+# Data paths
+base_data_path: /path/to/data  # CHAMMI/, PBMC/, So2Sat/ (reproduce/download_data.sh)
+multi_dataset_cache_path: /path/to/cache/multi_dataset
+
+# Per-dataset overrides
+dataset_data_paths:
+  bsccm: ${..base_data_path}/BSCCM
+
+dataset_cache_paths: {}

@@ -1,0 +1,11 @@
+# @package _global_
+# CHAMMI (WTC/HPA/CP): Proxy-NCA loss, separate channel embeddings per sub-dataset.
+defaults:
+  - override /data: chammi
+
+training:
+  num_classes: 14
+  use_proxies: true
+
+data:
+  channel_embed_sharing: separate

@@ -1,0 +1,7 @@
+# @package _global_
+# Pretrained tokenizer kept frozen; only the new CPE/AdaLN parameters train with the backbone.
+defaults:
+  - /repro/_base/cm
+
+training:
+  freeze_pretrained_tokenizer: true

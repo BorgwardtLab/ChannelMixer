@@ -1,0 +1,21 @@
+# Default paths configuration (schema). Every ??? must be set by a machine-specific config.
+#
+# To add your machine: copy example.yaml to <name>.yaml (or <name>/<user>.yaml), set its paths
+# and select it with paths=<name> (reproduce/ scripts: REPRO_PATHS=<name>).
+# Machine-specific configs are gitignored except example.yaml.
+
+# Project paths
+project_dir: ???
+results_path: ${.project_dir}/results
+output_path: ${.results_path}
+checkpoints_path: ${.project_dir}/channelmixer_checkpoints  # unpacked checkpoint archive (README: Pretrained models)
+checkpoint_path: null  # Path to checkpoint for extraction/fine-tuning
+repro_root: ???  # Root for paper-reproduction outputs (reproduce/), kept apart from results_path
+
+# Data paths
+base_data_path: ???
+multi_dataset_cache_path: null
+
+# Per-dataset path overrides (dataset_name -> path)
+dataset_data_paths: {}
+dataset_cache_paths: {}

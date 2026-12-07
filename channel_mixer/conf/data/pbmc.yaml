@@ -1,0 +1,9 @@
+# PBMC dataset configuration
+defaults:
+  - default
+
+# Data path
+image_path: ${paths.base_data_path}/PBMC
+
+# PBMC has 5 channels, 8 classes
+# Training: 89572 images, Test: 30 images (15 donors × 2)

@@ -1,0 +1,38 @@
+# @package _global_
+# ChannelMixer autoencoder pretraining (01_pretrain_channel_mixer.py), as the paper runs ran.
+# Channel-agnostic encoder (no CPE/AdaLN); the decoder has its own learned channel embeddings.
+defaults:
+  - _self_
+  - uniform_dropout_masking
+  - override /model: channel_mixer
+  - override /training: pretrain
+
+model:
+  lr: 2.5e-3
+  weight_decay: 1e-06
+  weight_decay_end: 0.04
+  warmup_epochs: 10
+  # Clipping took no effect in the paper runs (see "Differences from the paper" in the README).
+  clip_grad: null
+  tokenizer_kwargs:
+    channel_embed_mode: none
+    use_ada_norm: false
+    tokenizer_depth: 3
+    decoder_depth: 1
+    # Replaced by uniform_dropout_masking; the DCP keys of the model default must not survive.
+    masking: null
+
+training:
+  epochs: 50
+  patience: 10000000
+  project_name: ChannelMixer-repro
+  wandb_entity: ${oc.env:WANDB_ENTITY,null}  # 01_pretrain logs to W&B only when this is set
+
+data:
+  channel_embed_sharing: shared
+
+paths:
+  # Set per run by reproduce/slurm/train.sbatch; without it the run fails at startup
+  # instead of writing into results_path (merging ??? would keep the paths default).
+  repro_run_dir: ???
+  output_path: ${.repro_run_dir}

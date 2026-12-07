@@ -1,0 +1,12 @@
+# @package _global_
+# BSCCM 10-class task.
+defaults:
+  - /repro/_base/bsccm
+
+training:
+  num_classes: 10
+
+data:
+  include_labels: ten_classes
+  supervised_split_file: ${paths.project_dir}/channel_mixer/repro/reference/bsccm/ten_classes_stratified_splits_80_5_15.json
+  label_map_file: ${paths.project_dir}/channel_mixer/repro/reference/bsccm/ten_classes_cellid_to_label.json

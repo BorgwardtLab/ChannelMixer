@@ -1,0 +1,9 @@
+# @package _global_
+# DCP masking (ChA-MAEViT) used by the Rolled-Out and ChannelMixer supervised runs.
+model:
+  tokenizer_kwargs:
+    masking:
+      _target_: channel_mixer.models.masking.DCPMasking
+      patch_ratio: 0.5
+      p_patch: 0.5
+      p_channel: 0.5

@@ -1,0 +1,75 @@
+Third-party code notices
+========================
+
+Original ChannelMixer code is covered by the root BSD-3-Clause LICENSE.
+That license does not replace the upstream terms of the adaptations listed below.
+Datasets and separately distributed checkpoints are not licensed by this notice.
+
+Facebook / Meta DINO and DINOv2; timm
+-----------------------------------
+Local files:
+  channel_mixer/models/vision_transformer.py
+  channel_mixer/models/model_utils.py
+  channel_mixer/models/losses.py
+  channel_mixer/models/DINO.py (DINOv2 port to Lightning)
+
+The retained source notices identify Facebook, Inc. and its affiliates and
+Meta Platforms, Inc. and affiliates. The vision transformer also credits timm.
+These implementations have been modified for ChannelMixer's multi-channel
+tokenizers, masking, training, evaluation and Lightning integration.
+
+Sources:
+  https://github.com/facebookresearch/dino
+  https://github.com/facebookresearch/dinov2
+  https://github.com/huggingface/pytorch-image-models
+License text: licenses/Apache-2.0.txt
+
+MorphEm
+-------
+Local files:
+  channel_mixer/datasets/CHAMMI.py
+  channel_mixer/datasets/BSCCM.py
+
+Copyright (c) 2023 Broad Institute.
+Portions of the dataset loading code were adapted from folded_dataset.py at
+revision a5c3f38045d7d0b33404a1225bb1dc181edb4d73 and modified for ChannelMixer.
+
+Source:
+  https://github.com/broadinstitute/MorphEm/tree/a5c3f38045d7d0b33404a1225bb1dc181edb4d73
+License text, including the upstream copyright notice: licenses/MorphEm-MIT.txt
+
+Baselines used in the efficiency comparison
+-------------------------------------------
+Local file:
+  channel_mixer/models/baselines/ChannelViT.py
+
+Adapted from channelvit/backbone/channel_vit.py of insitro/ChannelViT. That file
+carries an Apache-2.0 header ("Copyright (c) Insitro, Inc. and its affiliates");
+the repository's root notice states CC BY-NC 4.0 ("Copyright (C) 2023 Insitro,
+Inc."). The adaptation remains subject to the upstream terms; the root
+BSD-3-Clause license does not apply to it.
+
+Sources:
+  https://github.com/insitro/ChannelViT/blob/main/channelvit/backbone/channel_vit.py
+  https://github.com/insitro/ChannelViT/blob/main/LICENSE
+License text: licenses/Apache-2.0.txt
+
+Local file:
+  channel_mixer/models/baselines/DiChaViT.py
+
+Copyright (c) 2024 Chau Pham.
+Adapted from the DiChaViT implementation and modified for ChannelMixer.
+
+Source:
+  https://github.com/chaudatascience/diverse_channel_vit
+License text: licenses/DiChaViT-MIT.txt
+
+Local file:
+  channel_mixer/models/baselines/ChaMAEViT.py
+
+Copyright (c) 2025 Chau Pham.
+Implements the ChA-MAEViT architecture for the efficiency comparison.
+
+Source:
+  https://github.com/chaudatascience/cha_mae_vit
+License text: licenses/ChaMAEViT-MIT.txt

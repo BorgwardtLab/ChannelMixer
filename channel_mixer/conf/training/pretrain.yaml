@@ -1,0 +1,12 @@
+# Pretraining-specific configuration
+defaults:
+  - default
+
+# Pretraining uses full augmentations
+augmentation_mode: full
+augmentation_type: cell  # cell (microscopy-optimized)
+
+# Training duration (set per experiment, no early stopping by default).
+# The paper recipes train for 50 epochs (conf/repro/_base/pretrain.yaml).
+epochs: 20
+patience: 10000000

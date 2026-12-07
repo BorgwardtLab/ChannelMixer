@@ -1,0 +1,39 @@
+# @package _global_
+defaults:
+  - override /data: bsccm
+  - override /training: pretrain
+
+model:
+  image_size: 128
+  patch_size: 16
+  num_memory_tokens: 1
+  lr: 0.001
+  momentum_teacher: 0.994
+  warmup_teacher_temp_epochs: 3
+  do_ibot: true
+  ibot: {mask_ratio_min_max: [0.1, 0.5], mask_probability: 0.5, loss_weight: 1.0}
+  do_koleo: false
+  # Neither took effect in the paper runs (see "Differences from the paper" in the README).
+  clip_grad: null
+  freeze_last_layer: 0
+
+data:
+  image_path: ${paths.dataset_data_paths.bsccm}
+  cache_path: ${paths.output_path}/cache
+  bsccm_exclude_labeled: true
+  batch_size: 96
+  num_workers: 24
+  channel_embed_sharing: shared
+
+training:
+  project_name: ChannelMixer-repro
+  epochs: 50
+  devices: 2
+  run_probe: true
+  probe_split_file: ${paths.project_dir}/channel_mixer/repro/reference/bsccm/ten_classes_stratified_splits_80_5_15.json
+  probe_label_map_file: ${paths.project_dir}/channel_mixer/repro/reference/bsccm/ten_classes_cellid_to_label.json
+  use_tokenizer_reconstruction_loss: false
+
+paths:
+  repro_run_dir: ???
+  output_path: ${.repro_run_dir}

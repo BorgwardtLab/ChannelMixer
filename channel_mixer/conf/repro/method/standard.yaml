@@ -1,0 +1,9 @@
+# @package _global_
+# Standard-ViT baseline: one linear patch embedding over all channels, no masking.
+defaults:
+  - /repro/_base/supervised
+
+model:
+  tokenizer_type: standard
+  tokenizer_kwargs:
+    masking: null

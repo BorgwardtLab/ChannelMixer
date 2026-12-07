@@ -1,0 +1,48 @@
+[tool.poetry]
+name = "channel_mixer"
+version = "0.1.0"
+description = "Code accompanying 'ChannelMixer: A Pretrainable Tokenizer for Scalable Multi-Channel Vision Transformers'"
+license = "BSD-3-Clause"
+readme = "README.md"
+include = [
+    { path = "THIRD_PARTY_NOTICES.txt", format = ["sdist", "wheel"] },
+    { path = "licenses/", format = ["sdist", "wheel"] },
+]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+torch = "2.6.0"
+lightning = "^2.5.1"
+numpy = "^2.0.2"
+scipy = "^1.17.1"
+scikit-learn = "^1.6.1"
+scikit-image = "^0.25.2"
+tifffile = "^2025.3.30"
+tqdm = "^4.67.1"
+wandb = "^0.19.9"
+pandas = "^2.2.3"
+tabulate = ">=0.9.0"
+matplotlib = "^3.10.9"
+seaborn = "^0.13.2"
+scikit-optimize = "^0.10.2"
+hydra-core = "^1.3.2"
+omegaconf = "^2.3.0"
+pyyaml = "^6.0.3"
+torchvision = "0.21.0"
+h5py = "^3.16.0"
+opencv-python-headless = "^4.13.0"
+zarr = "^2.18.7"
+einops = "^0.8.2"
+
+[tool.poetry.group.dev.dependencies]
+black = {extras = ["jupyter"], version = "^23.11.0"}
+isort = "^5.12.0"
+jupyter = "^1.1.1"
+notebook = "^7.2.2"
+ipykernel = "^6.29.5"
+fvcore = "^0.1.5.post20221221"
+pytest = "^9.0.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

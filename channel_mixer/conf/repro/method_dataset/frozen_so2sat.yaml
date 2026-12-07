@@ -1,0 +1,9 @@
+# @package _global_
+# CM-ViT with frozen tokenizer on So2Sat: So2Sat-pretrained tokenizer, lr 1e-3, last epoch.
+training:
+  patience: 1000000
+  pretrained_tokenizer_ckpt: ${paths.checkpoints_path}/tokenizer_so2sat/model.ckpt
+  pretrained_tokenizer_config: ${paths.checkpoints_path}/tokenizer_so2sat/config.yaml
+
+model:
+  lr: 1e-3

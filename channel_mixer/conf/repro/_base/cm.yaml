@@ -1,0 +1,23 @@
+# @package _global_
+# CM-ViT with the pretrained e3d1 ChannelMixer tokenizer (cell-imaging pretraining).
+# Point training.pretrained_tokenizer_{ckpt,config} at another pretraining run to swap it.
+defaults:
+  - supervised
+  - dcp_masking
+
+model:
+  tokenizer_kwargs:
+    mlp_ratio: 4
+    tokenizer_depth: 3
+    shared_patch_embed: true
+    channel_embed_mode: learned
+    use_ada_norm: true
+    adaln_init_from_pretrained_ln: true
+    # The paper runs set 0.0, but their code opened the gates (1.0) whenever it initialised
+    # AdaLN from the pretrained LayerNorms. This code uses the configured value, so 1.0
+    # reproduces them (README: Differences).
+    adaln_init_gate_bias: 1.0
+
+training:
+  pretrained_tokenizer_ckpt: ${paths.checkpoints_path}/tokenizer_cells/model.ckpt
+  pretrained_tokenizer_config: ${paths.checkpoints_path}/tokenizer_cells/config.yaml

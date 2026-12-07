@@ -1,0 +1,11 @@
+# @package _global_
+# e3d1 ChannelMixer pretraining on the cell-imaging sources (tokenizer for the cell-imaging CM cells).
+defaults:
+  - /repro/_base/pretrain_cells
+  - _self_
+
+model:
+  lr: 2.5e-3
+  tokenizer_kwargs:
+    tokenizer_depth: 3
+    decoder_depth: 1
